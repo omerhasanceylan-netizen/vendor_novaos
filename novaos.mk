@@ -10,3 +10,6 @@ PRODUCT_PACKAGES += \
     NovaWallpaperOverlay
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.novaos.wilte.supported=true
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.opa.eligible_device=true \
+    ro.com.google.gmsversion=15_202410
