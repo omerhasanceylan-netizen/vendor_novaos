@@ -1,0 +1,6 @@
+runtime_resource_overlay {
+    name: "NovaWallpaperOverlay",
+    theme: "NovaWallpaperOverlay",
+    product_specific: true,
+}
+
