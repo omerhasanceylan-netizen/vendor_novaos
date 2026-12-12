@@ -1,0 +1,5 @@
+runtime_resource_overlay {
+    name: "NovaOSSettingsOverlay",
+    theme: "NovaOSSettingsOverlay",
+    product_specific: true,
+}
