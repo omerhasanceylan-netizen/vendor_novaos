@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_info_category_title">Sistem Bilgileri</string>
+    <string name="technical_specs_category_title">Teknik Özellikler</string>
+    <string name="novaos_version_title">NovaOS Sürümü</string>
+    <string name="novaos_version_summary">1.0 (Burger)</string>
+    <string name="ram_and_storage_title">RAM ve Depolama</string>
+</resources>
