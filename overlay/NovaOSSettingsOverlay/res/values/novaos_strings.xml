@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_info_category_title">System Information</string>
+    <string name="technical_specs_category_title">Technical Specifications</string>
+    <string name="novaos_version_title">NovaOS Version</string>
+    <string name="novaos_version_summary">1.0 (Burger)</string>
+    <string name="ram_and_storage_title">RAM &amp; Storage</string>
+</resources>
