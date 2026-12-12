@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="my_device_info_pref_screen"
+    android:title="@string/about_settings">
+
+    <PreferenceCategory
+        android:key="system_info_category"
+        android:title="@string/system_info_category_title">
+
+        <Preference
+            android:key="novaos_version"
+            android:title="@string/novaos_version_title"
+            android:summary="@string/novaos_version_summary" />
+
+        <Preference
+            android:key="firmware_version"
+            android:title="@string/firmware_version"
+            android:summary="@string/summary_placeholder"
+            android:icon="@drawable/ic_android_green"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionPreferenceController" />
+
+        <Preference
+            android:key="security_key"
+            android:title="@string/security_patch"
+            android:summary="@string/summary_placeholder"
+            android:icon="@drawable/ic_security_shield"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.SecurityPatchLevelPreferenceController" />
+
+        <Preference
+            android:key="module_version"
+            android:title="@string/module_version"
+            android:summary="@string/summary_placeholder"
+            android:icon="@drawable/ic_google_play_puzzle"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.MainlineModuleVersionPreferenceController" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="technical_specs_category"
+        android:title="@string/technical_specs_category_title">
+
+        <Preference
+            android:key="kernel_version"
+            android:title="@string/kernel_version"
+            android:summary="@string/summary_placeholder"
+            android:icon="@drawable/ic_kernel_chip"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.KernelVersionPreferenceController" />
+
+        <Preference
+            android:key="os_build_number"
+            android:title="@string/build_number"
+            android:summary="@string/summary_placeholder"
+            android:icon="@drawable/ic_build_tag"
+            settings:controller="com.android.settings.deviceinfo.BuildNumberPreferenceController" />
+
+        <Preference
+            android:key="device_name"
+            android:title="@string/my_device_info_device_name_preference_title"
+            android:summary="@string/summary_placeholder"
+            android:icon="@drawable/ic_phone_android"
+            android:widgetLayout="@layout/preference_widget_edit_arrow"
+            settings:controller="com.android.settings.deviceinfo.DeviceNamePreferenceController" />
+
+        <Preference
+            android:key="ram_and_storage"
+            android:title="@string/ram_and_storage_title"
+            android:summary="@string/summary_placeholder"
+            android:icon="@drawable/ic_memory_chip" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>
