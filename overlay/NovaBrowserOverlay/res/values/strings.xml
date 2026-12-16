@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NovaBrowser</string>
+    <string-array name="search_engines" translatable="false">
+        <item>SearchNet</item>
+        <item>Google</item>
+    </string-array>
+    <string-array name="search_engine_uris" translatable="false">
+        <item>https://google.com/search?q={searchTerms}</item>
+        <item>https://google.com/search?q={searchTerms}</item>
+    </string-array>
+</resources>
