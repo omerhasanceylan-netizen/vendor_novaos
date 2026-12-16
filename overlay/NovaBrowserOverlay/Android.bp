@@ -1,0 +1,4 @@
+runtime_resource_overlay {
+    name: "NovaBrowserOverlay",
+    product_specific: true,
+}
