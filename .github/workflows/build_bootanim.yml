@@ -22,8 +22,11 @@ jobs:
           import os, glob, shutil, zipfile
           from PIL import Image, ImageDraw, ImageFont
 
-          font_file = glob.glob("font_extracted/**/*.ttf", recursive=True)[0]
-          raw = Image.open("android_logo_2023.webp").convert("RGBA")
+          bold_font = "font_extracted/static/GoogleSansFlex_120pt-Bold.ttf"
+          reg_font  = "font_extracted/static/GoogleSansFlex_24pt-Regular.ttf"
+
+          logo_path = glob.glob("[Aa]ndroid_logo_2023.*")[0]
+          raw = Image.open(logo_path).convert("RGBA")
           px = raw.load()
           for y in range(raw.height):
               for x in range(raw.width):
@@ -44,10 +47,8 @@ jobs:
               os.makedirs("part0")
               tw = int(290 * sc)
               lg = raw.resize((tw, int(raw.height * (tw / raw.width))), Image.Resampling.LANCZOS)
-              fn1 = ImageFont.truetype(font_file, int(128 * sc))
-              fn1.set_variation_by_axes([50, 72, 0, 100, 700])
-              fn2 = ImageFont.truetype(font_file, int(28 * sc))
-              fn2.set_variation_by_axes([50, 18, 0, 100, 400])
+              fn1 = ImageFont.truetype(bold_font, int(128 * sc))
+              fn2 = ImageFont.truetype(reg_font, int(28 * sc))
               for i in range(fd + hd):
                   al = int((i / max(1, fd - 1)) * 255) if i < fd else 255
                   cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
@@ -68,9 +69,10 @@ jobs:
 
       - name: Commit Bootanimations
         run: |
-          rm -rf android_logo_2023.webp Google_Sans_Flex.zip font_extracted part0 desc.txt
+          rm -rf [Aa]ndroid_logo_2023.* Google_Sans_Flex.zip font_extracted part0 desc.txt
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git add -A
           git commit -m "novaos: Add tiered 3s AMOLED bootanimations (60/30/10 FPS)"
           git push
+
