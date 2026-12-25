@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://android.com"
+    package="com.novaos.iconpack">
+
+    <application
+        android:label="NovaOS Icons"
+        android:hasCode="false">
+        <meta-data
+            android:name="com.novaos.iconpack"
+            android:value="true" />
+    </application>
+
+    <queries>
+        <intent>
+            <action android:name="org.adw.launcher.THEMES" />
+        </intent>
+    </queries>
+</manifest>
