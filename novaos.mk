@@ -1,17 +1,17 @@
-# NovaOS 1.0 Beta QPR1 Ana Yapilandirma
-PRODUCT_BRAND := NovaCore
-PRODUCT_MANUFACTURER := NovaCore
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.novaos.version=1.0-Beta-QPR1 \
-    ro.novaos.mascot=NavoTheCat
-PRODUCT_COPY_FILES += \
-    vendor/novaos/prebuilt/bootanimation/bootanimation.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation.zip
+# NovaOS GApps Icon Pack
 PRODUCT_PACKAGES += \
-    NovaWallpaperOverlay \
-    NovaBrowserOverlay
+    NovaIconPack
 
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.novaos.wilte.supported=true
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.opa.eligible_device=true \
-    ro.com.google.gmsversion=15_202410
+# NovaOS Tiered AMOLED Bootanimation (high / mid / low)
+NOVAOS_BOOTANIM_TIER ?= high
+
+ifeq ($(NOVAOS_BOOTANIM_TIER),low)
+PRODUCT_COPY_FILES += \
+    vendor/novaos/prebuilt/bootanimation/bootanimation_low_10fps.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation.zip
+else ifeq ($(NOVAOS_BOOTANIM_TIER),mid)
+PRODUCT_COPY_FILES += \
+    vendor/novaos/prebuilt/bootanimation/bootanimation_mid_30fps.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation.zip
+else
+PRODUCT_COPY_FILES += \
+    vendor/novaos/prebuilt/bootanimation/bootanimation_high_60fps.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation.zip
+endif
