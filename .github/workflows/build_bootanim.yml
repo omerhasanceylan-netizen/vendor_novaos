@@ -1,0 +1,76 @@
+name: Build NovaOS Bootanimations
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Pillow and Assets
+        run: |
+          pip install pillow
+          curl -sL -A "Mozilla/5.0" -o logo.png "https://wikimedia.org"
+          curl -sL -o font.ttf "https://githubusercontent.com"
+
+      - name: Generate 60/30/10 FPS Bootanimations
+        run: |
+          python3 - << 'EOF'
+          import os, shutil, zipfile
+          from PIL import Image, ImageDraw, ImageFont
+
+          raw = Image.open("logo.png").convert("RGBA")
+          px = raw.load()
+          for y in range(raw.height):
+              for x in range(raw.width):
+                  r, g, b, a = px[x, y]
+                  if a > 0 and r < 100 and g < 100 and b < 100:
+                      px[x, y] = (255, 255, 255, a)
+
+          os.makedirs("prebuilt/bootanimation", exist_ok=True)
+          tiers = [
+              ("bootanimation_high_60fps.zip", 1080, 2400, 60, 60, 120),
+              ("bootanimation_mid_30fps.zip",  1080, 2400, 30, 30, 60),
+              ("bootanimation_low_10fps.zip",  720,  1600, 10, 10, 20),
+          ]
+
+          for name, W, H, FPS, fd, hd in tiers:
+              sc = W / 1080.0
+              shutil.rmtree("part0", ignore_errors=True)
+              os.makedirs("part0")
+              tw = int(290 * sc)
+              lg = raw.resize((tw, int(raw.height * (tw / raw.width))), Image.Resampling.LANCZOS)
+              fn1 = ImageFont.truetype("font.ttf", int(128 * sc))
+              fn1.set_variation_by_axes([50, 72, 0, 100, 700])
+              fn2 = ImageFont.truetype("font.ttf", int(28 * sc))
+              fn2.set_variation_by_axes([50, 18, 0, 100, 400])
+              for i in range(fd + hd):
+                  al = int((i / max(1, fd - 1)) * 255) if i < fd else 255
+                  cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+                  dr = ImageDraw.Draw(cv)
+                  b1 = dr.textbbox((0, 0), "NovaOS", font=fn1)
+                  dr.text(((W - (b1[2] - b1[0])) // 2, int(1020 * sc)), "NovaOS", font=fn1, fill=(255, 255, 255, al))
+                  b2 = dr.textbbox((0, 0), "Powered by", font=fn2)
+                  dr.text(((W - (b2[2] - b2[0])) // 2, int(2085 * sc)), "Powered by", font=fn2, fill=(255, 255, 255, 255))
+                  cv.paste(lg, ((W - lg.width) // 2, int(2130 * sc)), lg)
+                  cv.convert("RGB").save(f"part0/{i:05d}.png", "PNG")
+              with open("desc.txt", "w") as f:
+                  f.write(f"{W} {H} {FPS}\np 1 0 part0\n")
+              with zipfile.ZipFile(f"prebuilt/bootanimation/{name}", "w", zipfile.ZIP_STORED) as z:
+                  z.write("desc.txt")
+                  for fn in sorted(os.listdir("part0")):
+                      z.write(f"part0/{fn}")
+          EOF
+
+      - name: Commit Bootanimations
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add prebuilt/bootanimation
+          git commit -m "novaos: Add tiered 3s AMOLED bootanimations (60/30/10 FPS)"
+          git push
