@@ -12,19 +12,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Pillow and Assets
-        run: |
-          pip install pillow
-          curl -sL -A "Mozilla/5.0" -o logo.png "https://wikimedia.org"
-          curl -sL -o font.ttf "https://githubusercontent.com"
+      - name: Install Pillow
+        run: pip install pillow
 
       - name: Generate 60/30/10 FPS Bootanimations
         run: |
+          unzip -o Google_Sans_Flex.zip -d font_extracted
           python3 - << 'EOF'
-          import os, shutil, zipfile
+          import os, glob, shutil, zipfile
           from PIL import Image, ImageDraw, ImageFont
 
-          raw = Image.open("logo.png").convert("RGBA")
+          font_file = glob.glob("font_extracted/**/*.ttf", recursive=True)[0]
+          raw = Image.open("android_logo_2023.webp").convert("RGBA")
           px = raw.load()
           for y in range(raw.height):
               for x in range(raw.width):
@@ -45,9 +44,9 @@ jobs:
               os.makedirs("part0")
               tw = int(290 * sc)
               lg = raw.resize((tw, int(raw.height * (tw / raw.width))), Image.Resampling.LANCZOS)
-              fn1 = ImageFont.truetype("font.ttf", int(128 * sc))
+              fn1 = ImageFont.truetype(font_file, int(128 * sc))
               fn1.set_variation_by_axes([50, 72, 0, 100, 700])
-              fn2 = ImageFont.truetype("font.ttf", int(28 * sc))
+              fn2 = ImageFont.truetype(font_file, int(28 * sc))
               fn2.set_variation_by_axes([50, 18, 0, 100, 400])
               for i in range(fd + hd):
                   al = int((i / max(1, fd - 1)) * 255) if i < fd else 255
@@ -69,8 +68,9 @@ jobs:
 
       - name: Commit Bootanimations
         run: |
+          rm -rf android_logo_2023.webp Google_Sans_Flex.zip font_extracted part0 desc.txt
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
-          git add prebuilt/bootanimation
+          git add -A
           git commit -m "novaos: Add tiered 3s AMOLED bootanimations (60/30/10 FPS)"
           git push
